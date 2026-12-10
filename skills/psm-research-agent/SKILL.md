@@ -154,7 +154,7 @@ The 12 opposer personas: Tamil village viewer · Chennai IT employee · economis
 ## How to run
 1. Read `PATTERN_DECODE.md` and check `TITLE_LOG.md` (never repeat a topic/title).
 2. Run the workflow:
-   `Workflow({ scriptPath: "${CLAUDE_PLUGIN_ROOT}/skills/psm-research-agent/debate_workflow.js", args: { topic: "<TOPIC>", today: "<YYYY-MM-DD>", rounds: 2 } })`
+   `Workflow({ scriptPath: "~/.claude/skills/psm-research-agent/debate_workflow.js", args: { topic: "<TOPIC>", today: "<YYYY-MM-DD>", rounds: 2 } })`
    - Quick/cheap run: `rounds: 1` (~45 agents). Default `rounds: 2` (~100 agents total).
 3. When it returns, write the report to `research/<topic-slug>/PSM_REPORT.md` in this structure:
    1. **The idea in one line** (crowd belief vs our contradiction)
