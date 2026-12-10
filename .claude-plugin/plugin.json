@@ -1,0 +1,7 @@
+{
+  "name": "psm-research-agent",
+  "version": "3.0.0",
+  "description": "PSM Research Agent for FirstSelfie documentaries: contradiction-engine deep research (Mode A), January 8 final-investigation module, and an optional ~100-agent debate workflow (Mode B).",
+  "author": { "name": "FirstSelfie" },
+  "keywords": ["research", "documentary", "firstselfie", "psm"]
+}

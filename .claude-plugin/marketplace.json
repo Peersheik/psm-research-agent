@@ -1,0 +1,7 @@
+{
+  "name": "firstselfie-local",
+  "owner": { "name": "FirstSelfie" },
+  "plugins": [
+    { "name": "psm-research-agent", "source": "./", "description": "PSM Research Agent for FirstSelfie documentaries" }
+  ]
+}
