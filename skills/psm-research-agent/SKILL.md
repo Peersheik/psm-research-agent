@@ -1,169 +1,126 @@
 ---
 name: psm-research-agent
-description: PSM Research Agent for FirstSelfie documentaries (v3, updated 2026-12-07). Default Mode A is main-agent deep research with no subagents. It first checks the PAST RESEARCH LIBRARY (New Year/Quitter's Day, marrying relatives v1-v4, top-3 topics, AI emotions), then builds only on the gaps. Includes the CORE MODULE FINAL INVESTIGATION (January 8 template, MODULE_JANUARY8.md) with 12 report sections, 10 evidence fields per statistic, proven/plausible/missing chains and a "What we cannot prove" section. Mode B is the 100-agent workflow, on request only. Use whenever someone says "research this topic", "PSM research", "final research", or gives a topic to research.
+description: PSM Research Agent v4 for FirstSelfie documentaries — stage 2 of the ideation → research → script pipeline, for ANY topic. Takes a picked angle (01_IDEA_BRIEF.md from /psm-ideation-agent, or a raw topic) and proves or kills every claim with primary sources, producing 02_RESEARCH_REPORT.md plus claims.csv — the claim ledger the script agent must cite. Runs step by step with progress reports and a resumable STATUS.md — the Contradiction Engine (crowd story vs hidden story), the Six Follows, proven/plausible/missing chains, quote + locator for every proven number, a permanent NOT PROVEN list, and an independent monitor agent that opens the sources and reports PASS/FAIL. Use whenever someone says "research this", "PSM research", "final research", "prove this angle", "fact-check the idea", "fact base for the script", or hands over an idea brief or topic for a documentary, even if they don't name the skill.
 ---
 
-# PSM Research Agent
+# PSM Research Agent (v4)
 
-**Input:** one topic or idea (e.g. "New Year resolutions", "Pongal", "Tamil Nadu debt").
-**Output:** a research report that (1) proves every claim with clickable links, (2) finds the angle other creators MISS (a contradiction), and (3) has survived a debate between ~100 agents.
+**Input:** a picked angle from `<root>/IDEATION/ideas/<slug>/01_IDEA_BRIEF.md` (preferred), or a raw topic.
+**Output:** `<root>/RESEARCH/<slug>/` → `02_RESEARCH_REPORT.md`, `claims.csv`, `MONITOR_research.md`, `STATUS.md`, `sources/` (local copies).
 
-The model example of the angle we want: every creator makes "New Year resolutions = 1 Jan". We make **"8 Jan = Quitter's Day, and companies already counted your quitting as profit."** *Everyone follows one path; we take the opposite, with proof.*
+Read `references/PIPELINE.md` first: folders, slug, `claims.csv` columns, `[Cxx]` tags, and §6 the run protocol (STATUS.md, progress lines, resume). This is the only stage allowed to mark a claim ✅.
 
+**Why this stage exists:** a documentary lives or dies on trust. One wrong number and the comment section stops arguing with the system you exposed and starts arguing with you. Research is where an exciting hypothesis either earns a primary source or gets dropped — and a hook killed here, before filming, is a win.
 
-## THE CONTRADICTION ENGINE (run this for ANY topic the user gives)
-Lessons learned from every past chat:
-- New Year → Quitter's Day.
-- Marrying relatives → the 2005 property law.
-- AI emotions → "AI feels nothing, but triggers your feelings".
+## Run card
+| Step | What | Output | Gate |
+|---|---|---|---|
+| 0 | Intake + hypothesis | STATUS.md, "already known" box | Stop if no picked angle |
+| 1 | Contradiction Engine | crowd story vs hidden story | — |
+| 2 | Six Follows (15–25 searches) | leads | — |
+| 3 | Three-world connection | chain draft | — |
+| 4 | Break the normal explanation | excuse tests | — |
+| 5 | Own data | ≥1 number nobody else has | — |
+| 6 | Competition check | covered / gap table | — |
+| 7 | Claim ledger | `claims.csv` | Every ✅ has quote + locator |
+| 8 | Adversarial self-check | NOT PROVEN rows | Angle verdict: holds / weakened / dead |
+| 9 | Report | `02_RESEARCH_REPORT.md` | — |
+| 10 | Monitor pass | `MONITOR_research.md` | No FAIL left (2 rounds max) |
+| 11 | Save, log, hand off | LIBRARY.md row, PROJECTS.md row | — |
 
-The user rejected plain facts and lists that "everyone already knows". **Every topic must find its own "January 8".**
+Print a progress line after every step (`✔ Step 7/11 — 24 rows: 18 ✅ 3 ⚠️ 3 ❌ → next: self-check`) and keep STATUS.md current, as PIPELINE.md §6 describes.
 
-**The formula:** a thing everyone believes about the topic → the hidden system that profits or acts behind it → proof → the person was not the problem; the system was predictable.
+## Step 0. Intake
+1. Find `<root>` and the slug (PIPELINE.md §1). If `<root>/RESEARCH/<slug>/STATUS.md` exists, resume from it.
+2. Read the idea brief: picked angle, Story-Based Inquiry hypothesis, sub-hypotheses H1…Hn, starter 🔍/⚠️ rows. No picked angle → stop and ask the team to pick one; researching every angle wastes effort on videos that won't be made.
+3. If the team wrote a topic brief (`<root>/RESEARCH/<slug>/TOPIC_BRIEF.md`, format in `references/TOPIC_BRIEF_TEMPLATE.md`), follow it — it overrides defaults below except the hard rules.
+4. No SBI hypothesis yet? Write it: ≤3 sentences — the news (present problem), the cause (how we got here), the consequence (what happens if nothing changes). Define every term ("delay" against which officially announced date?). Set worst / minimum / maximum outcomes; worst = the documents quickly show no story → stop cheaply and say so. Try to disprove it as hard as you try to prove it.
+5. Read `<root>/RESEARCH/LIBRARY.md` (create it from the header in PIPELINE.md §6 if missing). Open related files; put their facts in an "already known" box with ids; spend new searches only on gaps. Every NOT PROVEN claim there stays dead unless new primary evidence appears.
+6. Identify the topic type(s) in `references/TOPIC_PLAYBOOKS.md` — it says which follow and which portals to open first.
+7. Existing `claims.csv` for this slug → continue it, never renumber.
 
-**Step 0. Intake (2 minutes).**
-- Check the PAST RESEARCH LIBRARY below. If the topic is related, load those files and never redo their facts.
-- Write the topic's "1 Jan" (what every creator will say), then hunt for its "8 Jan" (the opposite moment or angle nobody covers).
+## Step 1. The Contradiction Engine
+The channel's vocabulary, named after our first breakout investigation: **"1 Jan"** = the crowd story every creator will tell; **"8 Jan"** = the hidden story behind it (New Year → Quitter's Day). Every topic needs its own "8 Jan". Past examples: marrying relatives → the 2005 property law; AI emotions → "AI feels nothing, but triggers your feelings"; Gaganyaan → what the minister told Parliament about the delays.
 
-**Step 1. The Six Follows.** Run at least 2 searches per follow; 15–25 searches in total before filtering.
+**Formula:** a thing everyone believes → the hidden system that profits or acts behind it → proof → the person was not the problem; the system was predictable.
 
-| Follow | Question to ask about the topic | Where to dig |
+Write the topic's "1 Jan" and test the brief's "8 Jan" — your job is to test it, not to fall in love with it.
+- **People / market topics:** the hidden story is usually an incentive — who earns when people succeed, fail, quit or forget.
+- **Accountability topics** (government programme, public institution, big project): the "1 Jan" is the official story (press release, speech, launch); the "8 Jan" is what the documents admit — Parliament answers, Standing Committee reports, CAG audits, budget actuals vs estimates, court filings. Log every official target date and every revision as its own ledger row; the gap is often the story.
+
+## Step 2. The Six Follows (≥2 searches each, 15–25 total before filtering)
+| Follow | Question | Where to dig |
 |---|---|---|
-| 💰 Money | Who earns when people do this, AND who earns when they fail or quit? | 10-K/annual reports, earnings calls, MCA/SEBI filings, ad spend (Pathmatics/MediaRadar) |
-| 📅 Calendar | Is there a predictable date, season or deadline? Does India/TN differ (Margazhi, Thai, Pongal, FY-end)? | Google Trends (save CSV, recalc), company seasonality, festival calendars |
-| 🧠 Psychology | Which proven bias makes people act this way (false hope, sunk cost, pay-feels-like-progress, deadline effect)? | PubMed, Psych Science, JPE, AER, NBER |
-| 👨‍👩‍👧 Culture/family | Which family, astrology, caste or social pressure pushes the behaviour? | Earnings-call quotes, NFHS, surveys, Tamil sources |
-| 🧾 Unused payment | Is money paid but not used (breakage, deferred revenue, auto-debit, cancel friction)? | ASC 606 / Ind AS 115 notes, FTC/CCPA cases, consumer courts |
-| ⚖️ Law/side effects | Which connected law or policy changed behaviour in a way nobody links? | SC/HC judgments, JDE/EPW papers, gazettes |
+| 💰 Money | Who earns when this happens, AND when it fails, is delayed or is abandoned? | Annual reports, earnings calls, MCA/SEBI/BSE filings, tenders (GeM/CPPP/TN), budget documents |
+| 📅 Calendar | Predictable date, season, deadline, slip? Does India/TN differ (Margazhi, Thai, Pongal, FY-end, elections)? | Google Trends (save CSV, recalc), seasonality in filings, official timelines |
+| 🧠 Psychology | Which proven bias or incentive drives the behaviour? | PubMed, NBER, peer-reviewed journals |
+| 👨‍👩‍👧 Culture / power | Which family, social, institutional or political pressure pushes it? | NFHS, surveys, Tamil sources, Assembly/Parliament records |
+| 🧾 Unused payment / unspent money | Money paid or allocated but not used (breakage, deferred revenue, unspent budget, auto-debit, cancel friction)? | Ind AS 115 / ASC 606 notes, budget actuals vs estimates, CAG, consumer court orders |
+| ⚖️ Law / side effects | Which connected law, ruling or policy changed behaviour in a way nobody links? | Judgments (Indian Kanoon, eCourts), Gazettes, PRS, EPW/JDE papers |
 
-Plus 🩺 **Consequences:** health, death, crime, debt. Use official aggregates only (NCRB, MoRTH, MoHFW, BMJ/NEJM). Never invent trends.
+Plus 🩺 **Consequences:** health, death, crime, debt, jobs — official aggregates only (NCRB, MoRTH, MoHFW, PLFS, peer-reviewed). `references/INDIA_SOURCES.md` lists the portals, what each proves, and **how to actually fetch them** (PIB blocks WebFetch → curl/browser; GeM needs a human for the captcha; budget PDFs are overwritten yearly → keep a local copy).
 
-**Step 2. Three-world connection.** Find two or three industries or laws that earn from the SAME human pressure but are never shown together (e.g. matrimony + astrology + dating apps from one marriage deadline). The rule: "separate actors independently exploit the same predictable behaviour", never a conspiracy.
+## Step 3. Three-world connection
+Find two or three industries, institutions or laws that act on the SAME pressure but are never shown together. Rule: "separate actors independently respond to the same predictable behaviour" — never a conspiracy. Draw it as A → B → C.
 
-**Step 3. Break the normal explanation.**
-- List the excuses people give themselves ("I'm lazy", "the holidays broke my routine").
-- Test each against population data and timing. Example: the India gym-search drop happens BEFORE Pongal.
-- Split the cause between individual, product design, commercial incentive and circumstance.
+## Step 4. Break the normal explanation
+List the excuses and official explanations people accept. Test each against population data, timing and baselines. Split the cause between individual, product/system design, commercial or institutional incentive, and circumstance.
 
-**Step 4. Own data.** Pull at least one number nobody else has: Google Trends CSVs (India + TN), yt_dlp view counts, an RTI or eCourts idea. Recalculate it ourselves (same-company, same-year baselines).
+## Step 5. Own data
+At least one number nobody else has published: a Trends CSV (India + TN), a recalculation from a government table, yt-dlp view counts, a date-slip timeline, an RTI or eCourts idea. Record it as a `computed` row with formula and input ids.
 
-**Step 5. Documentary/competition check.**
-- Search YouTube (English, Tamil, Hindi) for the topic, the contradiction, and each title idea, with views.
-- State "covered / gap" honestly.
-- The gap is usually the Tamil deep version, or the link between the two worlds.
+## Step 6. Competition check
+Search YouTube (English, Tamil script, Hindi) for the topic, the contradiction and the title ideas, with views (the ideation skill's `yt_competition.py` works here too). State "covered / gap" honestly.
 
-**Step 6. Adversarial self-check.** For each big claim, write "what it does NOT prove". Move weak claims to **NOT PROVEN**, keep it permanent, and carry it forward. If the honest answer kills a claim (e.g. "AI has emotions"), make the title a QUESTION and give the honest answer at the end.
+## Step 7. Build the Claim Ledger (`claims.csv`)
+Every number or factual statement that could appear in the video gets a row (all columns in PIPELINE.md §2). The script agent can only use what is in this file — a fact left out can't be used, and a fact put in carelessly becomes a mistake broadcast to the channel.
+- **Trace to the primary document** (3 hops if needed: news → report → the table inside it). Primary URL in `source_url`; the secondary in `notes`.
+- **What "seen" means:** you opened the page or PDF itself (WebFetch of the URL, curl, the browser, or a downloaded copy in `sources/`) and copied the exact words into `quote` with a `locator` (printed page AND PDF page, table, paragraph). A WebSearch snippet or a tool's summary is a lead (ladder level 1, `retrieval` = `tool-summary`), never a sighting. In testing, a PDF text layer turned a page number into a fake "13 test programmes"; only checking the page caught it.
+- **Status:** ✅ only with quote + locator from a level 4–5 source. ⚠️ only for a level 2–3 source you also opened, with the hedge in the `claim` text ("reports say…"). 🔍 = a primary source exists but you haven't opened it — the script cannot use it. ❌ = not proven, contradicted, or level 1.
+- **`does_not_prove`** for every row (never blank or "—"). It stops a true number carrying a false conclusion.
+- **Archive:** Wayback save (`https://web.archive.org/save/<url>`) into `archive_url`; if that fails, keep a local copy in `sources/` and write `local-copy:<file>`.
+- **Grade** with the 8-question card and the 5-level evidence ladder (`references/INDIA_SOURCES.md`). Any allegation of wrongdoing against a named person or company needs level 4–5 **and** a documented right-of-reply attempt in `right_of_reply`.
 
-**Step 7. Output** (simple English, a story with a 📦 data box per claim, a link beside every claim):
+## Step 8. Adversarial self-check
+For each big claim ask what it does NOT prove, what the baseline is, and what the strongest counter-reading is. Weak claims become ❌ and go to NOT PROVEN, permanently. Give the angle a verdict — **holds / weakened / dead**. If the record contradicts the idea brief (testing: the Gaganyaan "no money?" hook — the minister's own delay reasons didn't include money), that IS the main finding: report it and send the angle back to ideation, or recommend a question title with an honest ending. A dead angle admitted beats a dead angle defended.
+
+## Step 9. Write the report (`02_RESEARCH_REPORT.md`)
+Simple English, a story with a 📦 data box per claim, the ledger id beside every claim (`[C07]`) and its link. Always these sections, in this order, so the script agent and monitor find them:
 - 0 Story for a 5-year-old
-- 1 The exact issue
-- 2 The "1 Jan vs 8 Jan" contradiction in one line
+- 1 The exact issue (what, who, when, law/section, status — primary source)
+- 2 The contradiction in one line ("1 Jan" vs "8 Jan")
 - 3 Expectation vs proof table
 - 4 The Six Follows findings
-- 5 The three-world connection chain (each link ✅ proven / ⚠️ plausible / ❌ missing)
-- 6 Excuses broken
+- 5 The connection chain — each link ✅ / ⚠️ / ❌
+- 6 Excuses / official explanations tested
 - 7 Our own data
-- 8 Documentary check + gap
+- 8 Competition check + gap
 - 9 10 discoveries others missed
-- 10 NOT PROVEN / never say
-- 11 Still to verify + exclusive-data idea
+- 10 NOT PROVEN / never say (all ❌ rows)
+- 11 Still to verify (🔍 rows) + exclusive-data idea (RTI / eCourts / raw-data pull)
+- 12 Script handoff: the 5–8 strongest ✅ claims in story order, the single best reveal number, the open question to leave the viewer with, the angle verdict, and legal notes (named parties, right-of-reply status, how to word allegations)
 
-If the user asks for the **final** research, use the 12-section format in MODULE_JANUARY8.md instead.
+**Final investigation** (when the team asks for "the final research"): go deeper with `references/FINAL_INVESTIGATION_TEMPLATE.md` (one investigation per hypothesis, the full connection chain, the 7 conclusion questions), but keep sections 0–12 as the frame and always produce `claims.csv`. `references/topic-briefs/quitters-day-2027.md` is a finished example of a topic brief.
 
-**Step 8. Save and log.**
-- Save the report as `research/<topic>/PSM_REPORT_vN.md`.
-- Link it in `ideation.md`.
-- Add a row to the PAST RESEARCH LIBRARY below.
+## Step 10. Monitor pass (always on)
+Spawn one independent monitor subagent (Agent tool, general-purpose) that did not write the report. Give it the report, `claims.csv` and `references/MONITOR_CHECKLIST.md`. It opens at least 10 ledger sources itself (all ✅ rows if fewer), finds each `quote` at its `locator`, and writes `MONITOR_research.md` with PASS/FAIL and evidence. Fix every FAIL; one re-check (2 rounds max). No subagents available → run the checklist yourself and title it `SELF-CHECK (not independent)`.
 
-**Standing user rules:**
-- Proof link beside each claim. Never invent data.
-- Explain companies in plain words.
-- Third-eye contradiction angle; controversial but provable.
-- No subagents unless asked.
-- Titles: 3–4 words, a question, they don't reveal the answer.
+## Step 11. Save, log, hand off
+- All files in `<root>/RESEARCH/<slug>/`. Append or update the topic's row in `<root>/RESEARCH/LIBRARY.md` (files, verdict, open items, NOT PROVEN). Update `<root>/PROJECTS.md`. Link the report in `<root>/IDEATION/ideation.md` if it exists.
+- Tell the user in 5 lines: angle verdict (holds / weakened / dead), ✅ / ⚠️ / 🔍 / ❌ counts, monitor verdict, top risk, and the next command — `/psm-script-agent <slug>` (or back to `/psm-ideation-agent` if the angle died).
 
-## MODE A (default): MAIN-AGENT DEEP RESEARCH, no subagents
-The user prefers this. Claude researches directly (WebSearch, WebFetch, yt_dlp, PubMed connector, browser-use plugin for pages that block fetch), so nothing is lost in agent hand-offs. Run the 100-agent workflow (Mode B) only if the user asks for it.
-
-Steps, in order:
-1. **The exact issue:** what happened, who, when, which law/section, current status (primary source).
-2. **Documentary check FIRST:** search YouTube (English + Tamil + Hindi) for documentaries and explainers on the topic AND on each connected law. Table: views | title | channel | what it covers. Write down the "two separate worlds" nobody connects.
-3. **Expectation map:** list 4-6 things normal people EXPECT. Each one must be broken by a proof link, or marked "expectation holds".
-4. **Connected-law dig:** find the OTHER laws, rulings and policies that touch the topic (e.g. property/succession, divorce/maintenance, dowry, registration, tax/HUF, UCC). For each: its hidden side effects in peer-reviewed economics/law papers (JDE, NBER, EPW, SSRN, World Bank).
-5. **Money and business trail:** who earns (industries, courts/lawyers, insurers, hospitals, platforms), with filings or official numbers.
-6. **Search wide before filtering:** at least 15 searches across different angles; collect MORE than needed, then filter.
-7. **Controversy line:** one sentence that connects two things nobody connects, with a proof chain ① → ② → ③, every step linked.
-8. **Explain it to a 5-year-old first** (section 0 of the report), then the adult version.
-9. **Exclusive-data idea:** suggest one RTI / eCourts / raw-data pull that would give FirstSelfie its own original number.
-
-Report sections: 0 Story for a 5-year-old · 1 Exact issue · 2 Expectation vs proof table · 3 Hidden side effects (📦 boxes) · 4 Controversy chain · 5 Documentary check · 6 Never say · 7 Still to verify / exclusive data.
-
-**Third-party research tools:** connect via /mcp or the plugin catalog if available, e.g. Perplexity / Exa / Tavily search MCPs, Semantic Scholar or OpenAlex for papers, a YouTube Data API key for exact views. AI finds facts. The human (the FirstSelfie team) picks the final uniqueness and the controversy.
-
-## PAST RESEARCH LIBRARY (check before researching: never redo, always build on)
-| Topic | Files (in `research/`) | Status |
-|---|---|---|
-| New Year / Quitter's Day (8 Jan 2027) | QUITTER_DAY_FINAL_RESEARCH.md, QUITTER_DAY_DARK_MARKET.md, QUITTER_DAY_STORY.html, NEW_YEAR_CASE.md, ../ideas/NEW_YEAR_FINAL_DRAFT.md, the 3 google_trends_*.csv | Base done. The final investigation follows [MODULE_JANUARY8.md](MODULE_JANUARY8.md) |
-| Marrying relatives (SC case, Hindu Succession Act 2005) | marrying-relatives/PSM_REPORT.md, _v2_HIDDEN, _v3_DARK, _v4_2005_ACT | v4 done. Pending: full Bahrami-Rad paper, Roy 2015, RTI on relinquishment deeds |
-| Current/future top 3 (delimitation, SIR, Nvidia, Davos, Budget) | 2026-12-04_deep_research.md, FUTURE_2_3_CASE.md, manifold_*.json | Ideation level |
-| AI emotions ("Did AI Learn To Control Emotions?") | none yet (title + YouTube check only, 2026-12-05) | Gap: Tamil deep-dive is empty. Verdict: AI has no feelings, but it triggers ours |
-
-Rule: open the matching files first. Put their facts in an "already known" box, and spend the new searches only on the gaps.
-
-## CORE MODULE: FINAL INVESTIGATION (January 8 template)
-When the user asks for the **final research document** on a topic, or names "January 8" / "Quitter's Day", read [MODULE_JANUARY8.md](MODULE_JANUARY8.md) and follow it fully.
-
-**Rules this module adds to every topic:**
-- **Output:** a FINAL RESEARCH DOCUMENT only. No hooks, narration, scenes or captions.
-- **New ground only:** start from the existing research, never repeat it, go beyond it.
-- **No conspiracy claims:** "separate companies independently exploit the same predictable behaviour", never "everyone coordinates".
-- **Chains:** mark every link in a chain as proven / plausible / missing.
-- **Explanations:** test the normal explanations (laziness, holidays, personal failure) against population-level data, and split the cause between individual, product design, commercial incentive and circumstance.
-- **Money:** follow it into the filings: breakage (ASC 606), deferred revenue, CAC, retention, renewal. Never add overlapping categories. Unused value ≠ revenue automatically.
-- **Evidence:** every key statistic gets 10 fields: number, source, URL, date, period, geography, sample, what it measures, what it does NOT prove, verification status.
-- **India sources:** RBI, MCA, SEBI, MoSPI, NCRB, MoHFW, state departments, company filings. Recalculate from any CSVs supplied.
-- **Required sections:** "10 additional discoveries" + "What we cannot prove".
-
-## MODE B: 100-AGENT WORKFLOW (only on request)
-
-## The funnel (~100 agents)
-**Data first (31 agents), then debate (~30+), then verify.** Be crazy in thinking, strict in proof. A report that only repeats the news has FAILED: at least 6 of 8 final claims must be facts most viewers do NOT know (novelty filter).
-| Stage | Agents | What happens |
-|---|---|---|
-| 1. SCOUT | 10 | Each searches a different way: YouTube competition (views of existing videos), Google Trends India/TN, news, academic papers, company filings (SEC/BSE/NSE, earnings calls), India government data (RBI/NPCI/NCRB/MoRTH/state excise), Reddit/LinkedIn/newsletters, history/past cases, global comparison, money trail (who earns) |
-| 1b. HIDDEN FACTS (crazy connections) | 21 | 20 hunters each link the topic to an UNEXPECTED domain: births/sex ratio, deaths/disease, money trail, property/inheritance, politics, religion split, caste, women/dowry, hidden history, global extremes, counter-science, tech/AI, cinema, future shock, insiders, court records, odd numbers, hypocrisy, diaspora, wild card. 1 connector links them into chains (A → B → C) nobody predicts |
-| 1c. DARK MARKET (deep research) | 12 | Quitter's-Day-style third eye: who profits if it wins / loses, the invisible mechanism, insider industry economics, why NOW, primary documents only, Parliament/RTI answers, psychology, reverse the belief, what happened where it was already done, raw data dig, Tamil-language sources. Each follows citations 3 hops to the primary document |
-| 1d. NOVELTY FILTER | 3 | Three audience judges (Tamil viewer, Chennai professional, rival creator) mark facts they already know; facts 2+ judges know are DROPPED. Only unknown facts reach the angle |
-| 2. ANGLE | 4 | 3 angle-hunters (one lens is the strongest hidden chain) each propose contradiction angles (crowd belief → data that breaks it); 1 judge picks the strongest and lists 6–8 claims to prove |
-| 3. DEBATE (default 2 rounds) | ~40 | 12 opposer personas attack every claim with their own research; the Defender answers each claim with fresh research; repeated 3 rounds. Claims that are destroyed are dropped; weak claims get reframed |
-| 4. CROSS-VERIFY | ~24 | 3 independent fact-checkers per surviving claim open the actual source links and try to refute them |
-| 5. UNIQUENESS + VERDICT | 2 | One checks that no big creator/documentary/media already made this exact angle (with view counts); one writes the final verdict |
-
-The 12 opposer personas: Tamil village viewer · Chennai IT employee · economist · lawyer (defamation/legal risk) · doctor · statistician (baseline/causation) · industry insider (gym owner, matrimony staffer, etc.) · rival YouTuber ("already done?") · fact-checker journalist · Gen-Z Instagram viewer · conservative elder (culture, panchangam, Thai/Margazhi) · corporate PR spokesperson (defends the companies).
-
-## Hard rules every agent follows (learned from past research)
+## Hard rules (learned from past research)
 1. **Proof next to every claim**, as a clickable URL. No link = not a fact.
-2. **Baseline rule:** every "spike" must be compared with a normal day/month, **same company, same year** (e.g. Karnataka liquor ₹8.50 cr normal day vs ₹16.81 cr on 31 Dec). A big number alone proves nothing.
-3. **Read the fine print:** check what a number really counts (e.g. "42,000 deaths" was a 26-year total, not one year).
-4. **India / Tamil Nadu first.** US data is allowed only when labelled. Always check whether the Tamil calendar (Thai, Margazhi, Aadi, Pongal, Diwali) breaks the global story.
-5. **Company data ≠ independent data.** Label PR numbers (Tinder, Strava) as "company says".
-6. **Words that can't be proven are not used:** "forced", "planned", "conspiracy". Say "their business is built on…".
-7. **Never invent.** If data doesn't exist, say "❌ no data exists" and say what would be needed.
-8. **Simple language:** for every company, say what it is and what it sells in one line.
+2. **Baseline rule:** every spike or change is compared with a normal period from the same source (Karnataka liquor ₹8.50 cr on a normal day vs ₹16.81 cr on 31 Dec). A big number alone proves nothing.
+3. **Read the fine print:** what does the number really count? ("42,000 deaths" was a 26-year total, not one year.)
+4. **India / Tamil Nadu first.** Foreign data only when labelled. Check whether the Tamil calendar or TN policy breaks the national story.
+5. **Company data ≠ independent data.** "Company says" labels on PR numbers.
+6. **Unprovable words are not used:** "forced", "planned", "conspiracy", "scam", "looted". Say "their business is built on…", "the documents show…".
+7. **Never invent.** No data → "❌ no data exists" and what would be needed.
+8. **Named people and companies:** documented facts with sources; allegations attributed ("according to the CAG report…", "alleged"); no crime implied without a court finding; never a named company next to an unattributed delay or fault — say who said it.
+9. **Plain words:** every company, scheme or law explained in one line (what it is, what it does).
 
-## How to run
-1. Read `PATTERN_DECODE.md` and check `TITLE_LOG.md` (never repeat a topic/title).
-2. Run the workflow:
-   `Workflow({ scriptPath: "~/.claude/skills/psm-research-agent/debate_workflow.js", args: { topic: "<TOPIC>", today: "<YYYY-MM-DD>", rounds: 2 } })`
-   - Quick/cheap run: `rounds: 1` (~45 agents). Default `rounds: 2` (~100 agents total).
-3. When it returns, write the report to `research/<topic-slug>/PSM_REPORT.md` in this structure:
-   1. **The idea in one line** (crowd belief vs our contradiction)
-   2. **Why it's unique:** competitor videos and their views on this exact angle
-   2b. **Hidden facts & connection chains** (the 'what?!' facts nobody connects, with links)
-   3. **The story**, in simple language, with each claim followed by its proof link; key data in 📦 boxes
-   4. **Verdict table:** ✅ keep / ⚠️ label / ❌ drop, with one on-camera sentence per claim
-   5. **Debate log:** the strongest attacks and how they were answered or conceded
-   6. **Never say:** the dropped claims
-   7. **Still to verify**
-4. Add a link to the report in `ideation.md`.
-5. If the user wants it shareable for the team, publish the report as an artifact page.
+## Modes
+**Mode A (default):** Claude researches directly (WebSearch, WebFetch, curl, the browser for blocked pages, yt-dlp, PubMed), so nothing is lost in hand-offs. Research subagents only if the user asks; the monitor subagent is always on (the user asked for an independent check on every stage).
+
+**Mode B — ~100-agent debate (only on request):** `Workflow({ scriptPath: "<this skill's folder>/references/debate_workflow.js", args: { topic: "<TOPIC>", angle: "<picked angle>", today: "<YYYY-MM-DD>", rounds: 2 } })` (rounds 1 ≈ 45 agents, 2 ≈ 100). Scout (10) → hidden-fact hunters (21) → dark market (12) → novelty filter (3) → angle (4) → debate with 12 opposer personas (~40) → cross-verify, 3 checkers per claim (~24) → uniqueness + verdict (2). Personas: Tamil village viewer · Chennai IT employee · economist · lawyer · doctor · statistician · industry insider · rival YouTuber · fact-checker journalist · Gen-Z Instagram viewer · conservative elder · corporate PR spokesperson. Convert its output into sections 0–12 and `claims.csv` (with quote + locator re-checked by you), then run the monitor pass.

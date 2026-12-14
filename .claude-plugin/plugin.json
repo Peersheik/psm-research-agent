@@ -1,7 +1,7 @@
 {
   "name": "psm-research-agent",
-  "version": "3.0.0",
-  "description": "PSM Research Agent for FirstSelfie documentaries: contradiction-engine deep research (Mode A), January 8 final-investigation module, and an optional ~100-agent debate workflow (Mode B).",
+  "version": "4.0.0",
+  "description": "FirstSelfie PSM documentary pipeline for any topic: psm-ideation-agent (hidden angle), psm-research-agent (claim ledger with primary sources), psm-script-agent (FS-9 Tamil script + verify gate), and the psm-documentary conductor. Every stage has an independent monitor agent.",
   "author": { "name": "FirstSelfie" },
-  "keywords": ["research", "documentary", "firstselfie", "psm"]
+  "keywords": ["documentary", "research", "ideation", "script", "fact-check", "firstselfie", "psm"]
 }

@@ -1,19 +1,21 @@
+> **Example topic brief** — the Quitter's Day / 8 January 2027 investigation. It shows how a finished brief looks for one topic. For any other topic, write a new brief with `../TOPIC_BRIEF_TEMPLATE.md` and follow `../FINAL_INVESTIGATION_TEMPLATE.md`. Paths below use `<root>` = the folder containing IDEATION, RESEARCH and SCRIPTING.
+
 # CORE MODULE: THE JANUARY 8 FINAL INVESTIGATION
 
 **Project title:** JANUARY 8: YOU DIDN'T QUIT. YOU WERE MADE TO.
 
 The output is the **FINAL RESEARCH DOCUMENT**. It is not a script, hooks, a social media strategy or a storytelling outline.
 - Simple to understand, deeply investigated, backed by reliable evidence.
-- Starting point: the existing January 8 / Quitter's Day research (`../../../research/` Quitter's Day reports). **Do not repeat its discoveries. Go beyond them.**
+- Starting point: the existing January 8 / Quitter's Day research (`<root>/IDEATION/research/` Quitter's Day reports). **Do not repeat its discoveries. Go beyond them.**
 
 ## 0. STARTING POINT: what we already found (DO NOT repeat as "new")
 **Read first:**
-- [QUITTER_DAY_FINAL_RESEARCH.md](../../../research/QUITTER_DAY_FINAL_RESEARCH.md): the base research (compiled 2026-12-04)
-- [QUITTER_DAY_DARK_MARKET.md](../../../research/QUITTER_DAY_DARK_MARKET.md): the dark-market story. Already covered: the sugar companies selling both disease and cure, cult.fit and Indian consumer court cases, matrimony losing a customer when it succeeds, dating apps where fewer people pay but each pays more, New Year crime and deaths
-- [QUITTER_DAY_STORY.html](../../../research/QUITTER_DAY_STORY.html) · [DEBATE_VERDICT_4_POINTS.md](../../../research/DEBATE_VERDICT_4_POINTS.md) · [FIVE_QUESTIONS_ANSWERS.md](../../../research/FIVE_QUESTIONS_ANSWERS.md): earlier debate and Q&A rounds
-- [NEW_YEAR_CASE.md](../../../research/NEW_YEAR_CASE.md): evidence chain v2
-- [2026-12-04_deep_research.md](../../../research/2026-12-04_deep_research.md): section F1, New Year
-- [NEW_YEAR_FINAL_DRAFT.md](../../../ideas/NEW_YEAR_FINAL_DRAFT.md): the 6-act story (release 1 Jan 2027)
+- [QUITTER_DAY_FINAL_RESEARCH.md](<root>/IDEATION/research/QUITTER_DAY_FINAL_RESEARCH.md): the base research (compiled 2026-12-04)
+- [QUITTER_DAY_DARK_MARKET.md](<root>/IDEATION/research/QUITTER_DAY_DARK_MARKET.md): the dark-market story. Already covered: the sugar companies selling both disease and cure, cult.fit and Indian consumer court cases, matrimony losing a customer when it succeeds, dating apps where fewer people pay but each pays more, New Year crime and deaths
+- [QUITTER_DAY_STORY.html](<root>/IDEATION/research/QUITTER_DAY_STORY.html) · [DEBATE_VERDICT_4_POINTS.md](<root>/IDEATION/research/DEBATE_VERDICT_4_POINTS.md) · [FIVE_QUESTIONS_ANSWERS.md](<root>/IDEATION/research/FIVE_QUESTIONS_ANSWERS.md): earlier debate and Q&A rounds
+- [NEW_YEAR_CASE.md](<root>/IDEATION/research/NEW_YEAR_CASE.md): evidence chain v2
+- [2026-12-04_deep_research.md](<root>/IDEATION/research/2026-12-04_deep_research.md): section F1, New Year
+- [NEW_YEAR_FINAL_DRAFT.md](<root>/IDEATION/ideas/NEW_YEAR_FINAL_DRAFT.md): the 6-act story (release 1 Jan 2027)
 
 **Supplied CSVs (recalculate from these, don't trust old numbers):**
 - `research/google_trends_india_newyear.csv`: gym, diet, protein powder, online course

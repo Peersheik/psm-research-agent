@@ -17,12 +17,13 @@ export const meta = {
 const TOPIC = (args && args.topic) || 'UNKNOWN TOPIC'
 const TODAY = (args && args.today) || 'today'
 const ROUNDS = Math.max(1, Math.min(5, (args && args.rounds) || 2))
+const ANGLE = (args && args.angle) || ''
 
-const RULES = `HARD RULES: (1) Every factual claim needs a real clickable source URL you actually found; no URL = not a fact. (2) Baseline rule: a spike only counts if compared with a normal day/month, same company, same year. (3) Read the fine print of each number (period, scope, causes). (4) India/Tamil Nadu first; label US/global data. Consider the Tamil calendar (Thai, Margazhi, Aadi, Pongal, Diwali). (5) Label company PR data as "company says". (6) Never invent; say "no data exists" when so. (7) Simple language. Today is ${TODAY}. Topic: "${TOPIC}". Audience: FirstSelfie, a Tamil + English YouTube documentary channel that breaks crowd beliefs with data.`
+const RULES = `HARD RULES: (1) Every factual claim needs a real clickable source URL you actually found; no URL = not a fact. (2) Baseline rule: a spike only counts if compared with a normal day/month, same company, same year. (3) Read the fine print of each number (period, scope, causes). (4) India/Tamil Nadu first; label US/global data. Consider the Tamil calendar (Thai, Margazhi, Aadi, Pongal, Diwali). (5) Label company PR data as "company says". (6) Never invent; say "no data exists" when so. (7) Simple language. Today is ${TODAY}. Topic: "${TOPIC}". Audience: FirstSelfie, a Tamil + English YouTube documentary channel that breaks crowd beliefs with data.${ANGLE ? ' Picked angle to test (prove OR kill): "' + ANGLE + '".' : ''}`
 
 const SCOUTS = [
   ['crowd', 'CROWD MAP: what do existing YouTube videos, documentaries, news and media already say about this topic? List the most common belief/angle, top competing videos with view counts (search YouTube; you may run `python -m yt_dlp "ytsearch20:<query>" --flat-playlist --print "%(view_count)s | %(title)s | %(channel)s"`), and what angle NOBODY covers.'],
-  ['trends', 'TRENDS: Google Trends (India and Tamil Nadu) timing for the topic and related searches; when does interest really peak? Any seasonality that contradicts the crowd belief? (pytrends is installed: python -c with pytrends.)'],
+  ['trends', 'TRENDS: Google Trends (India and Tamil Nadu) timing for the topic and related searches; when does interest really peak? Any seasonality that contradicts the crowd belief? (use pytrends if it is installed; otherwise say Trends was not pulled.)'],
   ['news', 'NEWS: Indian and Tamil Nadu news reports with specific numbers, dates, cases.'],
   ['academic', 'ACADEMIC: peer-reviewed studies (PubMed, journals, NBER, SSRN) with exact numbers and what they really measured.'],
   ['filings', 'MONEY / COMPANY FILINGS: which companies earn from this topic? SEC 10-K, BSE/NSE filings, earnings-call quotes, quarterly seasonality, marketing spend, revenue.'],
@@ -106,23 +107,23 @@ const VERIFY_SCHEMA = {
 const HUNTERS = [
   ['births', 'BIRTHS: connect the topic to birth rates, sex ratio at birth, fertility, infant/child deaths, birth defects, stillbirths (NFHS, SRS, Census, HMIS).'],
   ['deaths', 'DEATHS & DISEASE: connect it to death rates, rare/genetic diseases, disability, hospital burden, life expectancy (ICMR, Lancet, WHO, NCRB).'],
-  ['money', 'MONEY TRAIL: who earns or loses money from this (companies, tests, insurers, hospitals, lawyers, matrimony, dowry, property, land). Exact rupee figures.'],
-  ['property', 'PROPERTY & INHERITANCE: land fragmentation, keeping wealth inside the family, women\'s inheritance rights, succession law effects.'],
-  ['power', 'POWER & POLITICS: which parties, vote banks, religions, castes, states gain or lose; what is the political subtext and timing (elections, UCC)?'],
-  ['religion', 'RELIGION & LAW SPLIT: does the rule hit different religions/communities differently? Who is exempt? Hidden double standards.'],
-  ['caste', 'CASTE & ENDOGAMY: link to caste purity, honour killings, inter-caste marriage data, community rules.'],
-  ['women', 'WOMEN: link to dowry, domestic violence, age at marriage, child marriage, women\'s safety in the husband\'s home, divorce rates.'],
+  ['money', 'MONEY TRAIL: who earns or loses money from this topic (companies, contractors, platforms, insurers, hospitals, lawyers, landowners, the state). Exact rupee figures from filings, budgets or price lists.'],
+  ['property', 'PROPERTY, LAND & ASSETS: who owns or gains land, assets, licences or inheritance because of this topic; succession, land-use or asset-transfer effects.'],
+  ['power', 'POWER & POLITICS: which parties, institutions, states or interest groups gain or lose; what is the political subtext and timing (elections, budgets, bills)?'],
+  ['religion', 'UNEQUAL IMPACT: does this hit different regions, classes, communities or genders differently? Who is exempt? Hidden double standards.'],
+  ['caste', 'SOCIAL STRUCTURE: link to caste, class, family, community or social-status dynamics where sourced data exists (never stereotype a community).'],
+  ['women', 'WOMEN & CHILDREN: how this topic specifically affects women and children (work, safety, health, money, education), with official data.'],
   ['history', 'HIDDEN HISTORY: royal dynasties, famous people, colonial laws, ancient texts, Tamil Sangam/kings, origins nobody tells.'],
   ['global', 'SHOCKING GLOBAL CONTRAST: countries/communities with the most extreme numbers and what happened to them (bans, disease spikes, reversals).'],
-  ['science', 'COUNTER-SCIENCE: evidence that goes AGAINST the popular scientific story (risk smaller/bigger than people think, absolute vs relative risk).'],
-  ['tech', 'TECH & AI: apps, genetic tests, matrimony algorithms, data that is quietly changing behaviour.'],
+  ['science', 'COUNTER-EVIDENCE: evidence that goes AGAINST the popular story (effect smaller/bigger than people think, absolute vs relative numbers, the baseline everyone skips).'],
+  ['tech', 'TECH & DATA: apps, algorithms, platforms or data collection quietly changing behaviour around this topic.'],
   ['cinema', 'POP CULTURE: Tamil/Indian cinema, serials, songs that normalised or attacked it; how culture shaped the belief.'],
-  ['future', 'FUTURE SHOCK: what happens in 5-20 years if the rule passes or does not (demography, disease, law); evidence-based prediction.'],
-  ['insider', 'INSIDER VOICES: doctors, genetic counsellors, family-court lawyers, matrimony staff, village elders: real quotes with URLs.'],
+  ['future', 'FUTURE SHOCK: what happens in 5-20 years if the current trend continues or reverses; evidence-based projections only.'],
+  ['insider', 'INSIDER VOICES: practitioners, officials, employees, auditors, former staff: real on-record quotes with URLs.'],
   ['court', 'COURT RECORDS: Indian Kanoon / LiveLaw cases that reveal surprising real stories linked to the topic.'],
   ['numbers', 'ODD NUMBERS: the single most surprising statistic anywhere on this topic, plus its baseline.'],
   ['contradiction', 'HYPOCRISY: where the same society/government/company says one thing and does the opposite.'],
-  ['migration', 'MIGRATION & DIASPORA: NRI, Gulf, UK/US Tamil communities: same practice abroad, different outcomes or laws.'],
+  ['migration', 'ELSEWHERE: other states, countries or the Tamil diaspora: same issue, different rules or outcomes.'],
   ['wildcard', 'WILD CARD: think like nobody else. Find a connection no creator would predict (animals, economics, sports, war, climate). It must still be sourced.'],
 ]
 const HIDDEN_SCHEMA = {
@@ -153,19 +154,19 @@ const connections = await agent(`${RULES}\n\nHidden facts:\n${JSON.stringify(hun
   { label: 'hidden:connector', phase: 'Hidden' })
 
 // ---------- 1c. DARK MARKET (deep research, third-eye) ----------
-// Modeled on the Quitter's Day research: the hidden BUSINESS MODEL and MECHANISM behind a topic, from primary documents.
+// The hidden BUSINESS MODEL and MECHANISM behind any topic, from primary documents (first used for Quitter's Day).
 phase('DarkMarket')
 const DARK = [
-  ['profit-yes', 'Who MAKES money if this rule/belief wins? Name companies/sectors, how (revenue line, product), with filings, earnings calls, price lists.'],
+  ['profit-yes', 'Who MAKES money if this belief/policy/trend wins? Name companies/sectors, how (revenue line, product), with filings, earnings calls, price lists.'],
   ['profit-no', 'Who LOSES money or power if it wins, and who quietly profits from the status quo? Name them with sources.'],
-  ['mechanism', 'The invisible MECHANISM: what actually happens step by step behind the scenes that the public never sees (like gyms counting on members quitting, or breakage revenue).'],
-  ['industry', 'INSIDER INDUSTRY ECONOMICS: the businesses wrapped around this topic (e.g. matrimony sites, astrologers/horoscope matching, jewellers/gold, wedding halls, labs, hospitals, lawyers). Pricing, filters, revenue, what they quietly push.'],
+  ['mechanism', 'The invisible MECHANISM: what actually happens step by step behind the scenes that the public never sees (e.g. revenue that depends on customers not using what they paid for).'],
+  ['industry', 'INSIDER INDUSTRY ECONOMICS: the businesses wrapped around this topic (suppliers, platforms, middlemen, service providers, regulators' licensees). Pricing, filters, revenue, what they quietly push.'],
   ['timing', 'TIMING: why NOW? What else happened in the same weeks/months (elections, bills, budgets, campaigns, lobbying, funding) that the crowd did not connect?'],
   ['primary', 'PRIMARY DOCUMENTS ONLY: read the actual Act/bill/order/report/data table (India Code, sci.gov.in, PRS, Lok/Rajya Sabha Q&A, NFHS/Census tables, RTI replies). Find a line inside them that news never quoted.'],
   ['parliament', 'Parliament/Assembly questions and answers, RTI replies, committee reports on this topic: numbers the government admitted but nobody reported.'],
   ['psychology', 'BEHAVIOUR & PSYCHOLOGY research: why people really do this (not the stated reason); studies that show the opposite of the popular explanation.'],
   ['reverse', 'REVERSE THE BELIEF: assume the popular view is backwards. Search for the strongest sourced evidence that it is. Report what survives.'],
-  ['abroad', 'WHAT HAPPENED WHERE THIS WAS ALREADY DONE: countries/states that changed this rule. What unintended consequences (black market, workaround, migration, crime, cost) followed? Sources.'],
+  ['abroad', 'WHAT HAPPENED WHERE THIS WAS ALREADY DONE: countries/states that already changed this policy or went through this. What unintended consequences (black market, workaround, migration, crime, cost) followed? Sources.'],
   ['data-dig', 'RAW DATA DIG: open a dataset (NFHS/LASI/Census/SRS/NCRB/state tables, Kaggle, data.gov.in) and compute or extract a figure no article has published. Show the table/link and calculation.'],
   ['tamil-deep', 'TAMIL DEEP: Tamil-language sources (Tamil newspapers, Tamil Wikipedia, Tamil forums, court cases from Madras HC, Tamil literature/Sangam) with a fact unknown outside Tamil Nadu.'],
 ]
