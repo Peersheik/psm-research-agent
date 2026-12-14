@@ -16,6 +16,8 @@ Every stage:
 
 ## Install (one time, then re-run to update)
 
+**Team members: start with [TEAM_GUIDE.md](TEAM_GUIDE.md)** — setup in Tamil, the shared-folder setup, and daily use. No git needed.
+
 **Windows (PowerShell):**
 ```powershell
 irm https://raw.githubusercontent.com/Peersheik/psm-research-agent/main/install.ps1 | iex
@@ -24,7 +26,7 @@ irm https://raw.githubusercontent.com/Peersheik/psm-research-agent/main/install.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Peersheik/psm-research-agent/main/install.sh | bash
 ```
-Restart Claude Code. Older versions are moved to `~/.claude/skills/_archive`, never deleted.
+Works with or without git (falls back to the GitHub zip). Restart Claude Code. Older versions are moved to `~/.claude/skills/_archive`, never deleted.
 
 **Not comfortable with terminals?** Open Claude Code and paste:
 > Please install the FirstSelfie PSM skills from https://github.com/Peersheik/psm-research-agent using its install script, then tell me when it's done.
